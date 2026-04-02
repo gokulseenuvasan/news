@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Times - Tamil Monthly</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Mukta Malar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        /* Custom scrollbar to remove visual clutter under nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- 1. First Marquee Section -->
+    <div class="bg-[#b31b2c] text-white flex items-center h-10 w-full relative z-20">
+        <!-- Breaking News Badge -->
+        <div class="bg-[#d4ac1d] text-white text-sm font-bold px-4 h-full flex items-center z-10 shadow-[2px_0_5px_rgba(0,0,0,0.1)] shrink-0 whitespace-nowrap">
+            முக்கிய செய்திகள்
+        </div>
+        
+        <!-- Scrolling Text -->
+        <div class="marquee-container flex-1 h-full flex items-center">
+            <!-- ID attached for JS populating -->
+            <div class="marquee-content text-sm ml-4" id="dynamic-marquee">
+                <!-- Javascript will inject marquee items here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Header Section (Date, Logo, Search) -->
+    <header class="bg-white py-6 border-b-4 border-[#b31b2c]">
+        <div class="container mx-auto px-4 md:px-8 xl:px-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+            
+            <!-- Date & Time (Left) -->
+            <div class="text-sm text-gray-800 font-semibold flex-1 text-center lg:text-left min-w-[200px]">
+                <div id="current-date" class="font-bold text-base whitespace-nowrap">மார்ச் 31, 2026</div>
+                <div id="current-day" class="text-gray-500 font-normal whitespace-nowrap">திங்கட்கிழமை | Monday</div>
+            </div>
+
+            <!-- Logo (Center) -->
+            <div class="flex flex-col items-center justify-center flex-[2] text-center min-w-[300px]">
+                <h1 class="text-4xl lg:text-5xl xl:text-6xl font-bold text-[#b31b2c] tracking-tight" style="font-family: 'Times New Roman', Times, serif;">
+                    Morning Times
+                </h1>
+                <h2 class="text-xl lg:text-2xl xl:text-3xl font-bold text-[#e0562e] mt-1 tracking-wide">
+                    மார்னிங் டைம்ஸ்
+                </h2>
+                <div class="flex items-center justify-center gap-3 mt-2">
+                    <span class="w-8 h-[1px] bg-gray-300"></span>
+                    <p class="text-[9px] lg:text-[10px] text-gray-500 tracking-[0.2em] font-medium uppercase uppercase">
+                        தமிழ் மாத இதழ் <span class="mx-1">•</span> TAMIL MONTHLY
+                    </p>
+                    <span class="w-8 h-[1px] bg-gray-300"></span>
+                </div>
+            </div>
+
+            <!-- Search (Right) -->
+            <div class="flex-1 flex justify-center lg:justify-end w-full min-w-[200px]">
+                <div class="relative w-full max-w-[280px]">
+                    <!-- Search Icon inner left, Input field styled like the image -->
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-blue-500 shadow-sm text-sm"></i>
+                    </div>
+                    <input type="text" placeholder="தேடுங்கள்..." class="w-full bg-[#f3f1eb] text-sm text-gray-700 font-medium py-2.5 pl-10 pr-4 focus:outline-none focus:ring-1 focus:ring-[#b31b2c] transition-all" style="box-shadow: inset 1px 1px 3px rgba(0,0,0,0.05);">
+                </div>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- 3. Navigation Bar (News Master in Tab Category) -->
+    <nav class="bg-[#1e1e1e] text-[#f1f1f1] w-full">
+        <div class="container mx-auto px-4 md:px-8 xl:px-12">
+            <div class="flex items-center overflow-x-auto no-scrollbar w-full">
+                <ul class="flex flex-nowrap w-full items-center text-sm md:text-[15px] font-semibold tracking-wide" id="nav-tabs">
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('முகப்பு', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 text-[#d4ac1d]">
+                            முகப்பு
+                            <span class="nav-active-border absolute bottom-0 left-0 w-full h-[3px] bg-[#d4ac1d]"></span>
+                        </a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('செய்திகள்', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">செய்திகள்</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('அரசியல்', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">அரசியல்</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('சமூகம்', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">சமூகம்</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('விளையாட்டு', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">விளையாட்டு</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('கல்வி', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">கல்வி</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('விருதுகள்', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">விருதுகள்</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('புகைப்படங்கள்', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">புகைப்படங்கள்</a>
+                    </li>
+                    <li class="relative">
+                        <a href="#" onclick="filterNews('தொடர்பு', this)" class="nav-link block px-4 py-3 xl:px-5 xl:py-4 hover:text-white transition-colors">தொடர்பு</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 md:px-8 xl:px-12 py-8 min-h-[50vh]">
+        <!-- News Grid Container -->
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- News items will be populated here by JS -->
+        </div>
+    </main>
+
+    <!-- News Modal (Hidden by default) -->
+    <div id="news-modal" class="fixed inset-0 z-[100] hidden bg-black/70 flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row transform scale-95 transition-transform duration-300 relative mx-auto" id="news-modal-content">
+            <!-- Close Button -->
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 bg-white/80 hover:bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-sm z-10 transition-colors">
+                <i class="fas fa-times text-gray-800"></i>
+            </button>
+            
+            <!-- Modal Image -->
+            <div class="w-full md:w-2/5 h-64 md:h-auto shrink-0 bg-gray-200">
+                <img id="modal-image" src="" alt="News Image" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Modal Content -->
+            <div class="p-6 md:p-8 flex-1 flex flex-col">
+                <p id="modal-date" class="text-sm text-[#b31b2c] font-semibold mb-2"></p>
+                <h2 id="modal-title" class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-snug"></h2>
+                <div id="modal-description" class="text-gray-700 mb-6 leading-relaxed flex-1 whitespace-pre-line"></div>
+                
+                <div class="border-t border-gray-200 pt-6">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-list-ul text-[#b31b2c]"></i> முக்கிய குறிப்புகள் (Key Points)
+                    </h3>
+                    <ul id="modal-points" class="space-y-2 text-gray-700 list-disc list-inside">
+                        <!-- Points populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link the Javascript File for dynamic date -->
+    <script src="app.js"></script>
+</body>
+</html>

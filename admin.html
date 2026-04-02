@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Morning Times</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Mukta Malar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#1e1e1e] text-white flex flex-col h-full shadow-lg shrink-0">
+        <div class="py-6 px-6 bg-[#b31b2c]">
+            <h2 class="text-2xl font-bold font-serif whitespace-nowrap">Admin Portal</h2>
+            <p class="text-xs mt-1 opacity-80 tracking-wider">MARNING TIMES</p>
+        </div>
+        <nav class="flex-1 px-4 py-6 overflow-y-auto">
+            <ul class="space-y-3">
+                <li>
+                    <a href="#" onclick="showSection('marquee')" id="nav-marquee" class="flex items-center gap-3 px-4 py-3 bg-[#b31b2c] text-white rounded-lg shadow-md transition-all">
+                        <i class="fas fa-bullhorn w-5 text-center"></i>
+                        <span class="font-medium whitespace-nowrap">Marquee Master</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('homemaster')" id="nav-homemaster" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all">
+                        <i class="fas fa-newspaper w-5 text-center"></i>
+                        <span class="font-medium whitespace-nowrap">Home Master</span>
+                    </a>
+                </li>
+                    <a href="index.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-all" target="_blank">
+                        <i class="fas fa-external-link-alt w-5 text-center"></i>
+                        <span class="font-medium whitespace-nowrap">View Live Site</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-xs text-center text-gray-500">
+            &copy; 2026 Admin Portal
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-gray-50">
+        
+        <!-- Top bar -->
+        <header class="bg-white shadow-sm h-[72px] flex items-center justify-between px-8 z-10 shrink-0 border-b border-gray-200">
+            <h1 id="admin-header-title" class="text-xl font-bold text-gray-800">முக்கிய செய்திகள் (Marquee Management)</h1>
+            <div class="flex items-center gap-3 text-sm text-gray-600 font-medium bg-gray-100 py-1.5 px-3 rounded-full">
+                <i class="fas fa-user-circle text-2xl text-gray-400"></i> Admin
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div class="flex-1 overflow-auto p-4 md:p-8">
+            
+            <div class="max-w-5xl mx-auto">
+                
+                <!-- Section: Marquee Master -->
+                <div id="section-marquee">
+                <!-- Add/Edit form -->
+                <div class="bg-white rounded-xl shadow-sm mb-8 border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-50 border-b border-gray-100 px-6 py-4 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-edit text-[#b31b2c]"></i> Add / Edit Marquee News
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <form id="marquee-form" class="flex flex-col md:flex-row gap-4 items-start">
+                            <div class="flex-1 w-full relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="fas fa-newspaper text-gray-400"></i>
+                                </div>
+                                <input type="text" id="marquee-input" placeholder="Type breaking news here... (e.g., புதிய செய்திகள்...)" required 
+                                       class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c] transition-colors shadow-sm text-gray-700">
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full md:w-auto bg-[#b31b2c] hover:bg-[#921422] text-white px-8 py-3 rounded-lg font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap active:scale-[0.98]">
+                                Add News
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Admin Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-list text-gray-500"></i> Current Marquee Items
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50/50 border-b border-gray-200 text-sm text-gray-500 uppercase tracking-wider">
+                                    <th class="py-4 px-6 font-semibold w-16 text-center">S.No</th>
+                                    <th class="py-4 px-6 font-semibold">News Content</th>
+                                    <th class="py-4 px-6 font-semibold w-40 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marquee-tbody" class="divide-y divide-gray-100">
+                                <!-- Javascript dynamically inserts CRUD table here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+                <!-- End Section: Marquee Master -->
+
+                <!-- Section: Home Master -->
+                <div id="section-homemaster" class="hidden">
+                    <div class="bg-white rounded-xl shadow-sm mb-8 border border-gray-100 overflow-hidden">
+                        <div class="bg-gray-50 border-b border-gray-100 px-6 py-4 flex justify-between items-center">
+                            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-edit text-[#b31b2c]"></i> Add / Edit News Article
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <form id="home-form" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Category (வகை)</label>
+                                        <select id="home-cat" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c]" required>
+                                            <option value="">Select Category</option>
+                                            <option value="முகப்பு">முகப்பு</option>
+                                            <option value="செய்திகள்">செய்திகள்</option>
+                                            <option value="அரசியல்">அரசியல்</option>
+                                            <option value="சமூகம்">சமூகம்</option>
+                                            <option value="விளையாட்டு">விளையாட்டு</option>
+                                            <option value="கல்வி">கல்வி</option>
+                                            <option value="விருதுகள்">விருதுகள்</option>
+                                            <option value="புகைப்படங்கள்">புகைப்படங்கள்</option>
+                                            <option value="தொடர்பு">தொடர்பு</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Date (தேதி)</label>
+                                        <input type="date" id="home-date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c]" required>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Title (தலைப்பு)</label>
+                                        <input type="text" id="home-title" placeholder="News Title" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c]" required>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Description (விளக்கம்)</label>
+                                        <textarea id="home-desc" rows="3" placeholder="Brief description..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c]" required></textarea>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Key Points (முக்கிய குறிப்புகள்) - 1 point per line</label>
+                                        <textarea id="home-points" rows="4" placeholder="Point 1&#10;Point 2&#10;Point 3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c]"></textarea>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-1">Image (படம்) <span class="text-xs text-gray-500 font-normal ml-2">*(Saves as Base64 in local DB for static demo)*</span></label>
+                                        <input type="file" id="home-image" accept="image/*" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b31b2c]/20 focus:border-[#b31b2c] bg-white text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#b31b2c] file:text-white hover:file:bg-[#921422]">
+                                    </div>
+                                    <!-- Hidden input for existing image if editing without changing file -->
+                                    <input type="hidden" id="home-existing-image">
+                                </div>
+                                <div class="mt-4 flex justify-end">
+                                    <button type="submit" id="home-submit-btn" class="bg-[#b31b2c] hover:bg-[#921422] text-white px-8 py-3 rounded-lg font-bold transition-all shadow-md hover:shadow-lg">
+                                        Add Article
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Home Master Table -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-th-list text-gray-500"></i> Current Articles
+                            </h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50/50 border-b border-gray-200 text-sm text-gray-500 uppercase tracking-wider">
+                                        <th class="py-4 px-6 font-semibold w-16 text-center">IMG</th>
+                                        <th class="py-4 px-6 font-semibold">Details</th>
+                                        <th class="py-4 px-6 font-semibold w-24">Category</th>
+                                        <th class="py-4 px-6 font-semibold w-32 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="home-tbody" class="divide-y divide-gray-100">
+                                    <!-- Javascript dynamically inserts CRUD table here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Section: Home Master -->
+            </div>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
